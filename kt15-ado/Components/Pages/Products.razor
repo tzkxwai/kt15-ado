@@ -1,0 +1,20 @@
+@page "/products/{category?}"
+@inject NavigationManager Nav
+@inject LocalizationService L
+
+<PageTitle>@L["productsTitle"]</PageTitle>
+
+<h1>@L["productsTitle"]</h1>
+<p>@L["category"]: <strong>@(Category ?? L["all"])</strong></p>
+
+<RouteAwareContent Mode="products" />
+
+<div class="d-flex gap-2">
+    <button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/products/books")'>books</button>
+    <button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/products")'>reset category</button>
+    <button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/services")'>to services</button>
+</div>
+
+@code {
+    [Parameter] public string? Category { get; set; }
+}

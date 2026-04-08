@@ -1,0 +1,9 @@
+@page "/services"
+@inject NavigationManager Nav
+@inject LocalizationService L
+
+<PageTitle>@L["servicesTitle"]</PageTitle>
+
+<h1>@L["servicesTitle"]</h1>
+<RouteAwareContent Mode="services" />
+<button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/details/42")'>to details #42</button>

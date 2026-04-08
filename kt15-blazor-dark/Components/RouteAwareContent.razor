@@ -1,0 +1,22 @@
+@if (Mode == "services")
+{
+    <div class="card bg-dark text-light border-info mb-3">
+        <div class="card-body">
+            <h5>Services</h5>
+            <p>Consulting, support, and setup services.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card bg-dark text-light border-success mb-3">
+        <div class="card-body">
+            <h5>Products</h5>
+            <p>Laptops, monitors, and accessories.</p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string Mode { get; set; } = "products";
+}

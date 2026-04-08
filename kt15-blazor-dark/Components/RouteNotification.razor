@@ -1,0 +1,47 @@
+@inject RouteStateService RouteState
+@implements IDisposable
+
+@if (!string.IsNullOrWhiteSpace(_message))
+{
+    <div class="alert alert-info route-alert" role="alert">
+        @_message
+    </div>
+}
+
+@code {
+    private string? _message;
+    private CancellationTokenSource? _cts;
+
+    protected override void OnInitialized()
+    {
+        RouteState.RouteChanged += OnRouteChanged;
+    }
+
+    private void OnRouteChanged(string route)
+    {
+        _cts?.Cancel();
+        _cts = new CancellationTokenSource();
+        _message = $"Route changed: {route}";
+        _ = HideLaterAsync(_cts.Token);
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task HideLaterAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(2000, token);
+            _message = null;
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        RouteState.RouteChanged -= OnRouteChanged;
+    }
+}

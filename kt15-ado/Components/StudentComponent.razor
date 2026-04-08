@@ -1,0 +1,35 @@
+<div class="card bg-dark text-light border-secondary mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Name</h5>
+        <p class="card-text">Age: @CurrentAge</p>
+        <button class="btn btn-outline-info me-2" @onclick="IncreaseAge">+1 age</button>
+        <button class="btn btn-outline-warning" @onclick="ResetAge">Reset age</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Name { get; set; } = string.Empty;
+    [Parameter] public int Age { get; set; }
+
+    private int CurrentAge { get; set; }
+    private bool _initialized;
+
+    protected override void OnParametersSet()
+    {
+        if (!_initialized)
+        {
+            CurrentAge = Age;
+            _initialized = true;
+        }
+    }
+
+    private void IncreaseAge()
+    {
+        CurrentAge++;
+    }
+
+    private void ResetAge()
+    {
+        CurrentAge = Age;
+    }
+}

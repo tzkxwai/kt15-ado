@@ -1,0 +1,26 @@
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e6e6e6;
+}
+
+a, .btn-link {
+    color: #78b7ff;
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+.content {
+    padding-top: 1.1rem;
+}
+
+.route-alert {
+    margin-bottom: 1rem;
+    background-color: #1f2937;
+    border-color: #334155;
+    color: #dbeafe;
+}

@@ -1,0 +1,17 @@
+@page "/"
+@inject NavigationManager Nav
+@inject LocalizationService L
+
+<PageTitle>@L["homeTitle"]</PageTitle>
+
+<h1>@L["homeTitle"]</h1>
+
+<p>@L["clickerTask"]</p>
+<p>@L["navigationTask"]</p>
+
+<StudentComponent Name="Ivan Petrov" Age="19" />
+
+<div class="d-flex gap-2">
+    <button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/details/1")'>Details #1</button>
+    <button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/products")'>Products</button>
+</div>

@@ -1,0 +1,63 @@
+﻿@inherits LayoutComponentBase
+@inject RouteStateService RouteState
+@inject LocalizationService L
+@implements IDisposable
+
+<PageTitle>@PageHeader</PageTitle>
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <strong>@PageHeader</strong>
+            <span>@L["currentRoute"]: @RouteState.CurrentRoute</span>
+            <button class="btn btn-sm btn-outline-light" @onclick="L.ToggleLanguage">@L["switchLanguage"]</button>
+        </div>
+
+        <article class="content px-4">
+            <RouteNotification />
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private string PageHeader => RouteState.CurrentRoute switch
+    {
+        "/" => $"{L["appTitle"]} - {L["homeTitle"]}",
+        "/products" => $"{L["appTitle"]} - {L["productsTitle"]}",
+        var route when route.StartsWith("/services") => $"{L["appTitle"]} - {L["servicesTitle"]}",
+        _ => $"{L["appTitle"]} - {RouteState.CurrentRoute}"
+    };
+
+    protected override void OnInitialized()
+    {
+        RouteState.RouteChanged += HandleChanges;
+        L.LanguageChanged += HandleChanges;
+    }
+
+    private void HandleChanges()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void HandleChanges(string _)
+    {
+        HandleChanges();
+    }
+
+    public void Dispose()
+    {
+        RouteState.RouteChanged -= HandleChanges;
+        L.LanguageChanged -= HandleChanges;
+    }
+}

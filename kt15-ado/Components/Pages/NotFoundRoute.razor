@@ -1,0 +1,9 @@
+@layout MainLayout
+@inject LocalizationService L
+@inject NavigationManager Nav
+
+<PageTitle>@L["notFound"]</PageTitle>
+
+<h1>@L["notFound"]</h1>
+<p>URL: @Nav.ToBaseRelativePath(Nav.Uri)</p>
+<button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/")'>@L["goHome"]</button>

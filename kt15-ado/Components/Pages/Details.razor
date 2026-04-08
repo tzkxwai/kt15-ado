@@ -1,0 +1,12 @@
+@page "/details/{id:int}"
+@inject NavigationManager Nav
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+<p>Dynamic page for id: <strong>@Id</strong></p>
+<button class="btn btn-outline-light" @onclick='() => Nav.NavigateTo("/products/electronics")'>Go to products</button>
+
+@code {
+    [Parameter] public int Id { get; set; }
+}
